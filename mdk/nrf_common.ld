@@ -402,6 +402,15 @@ SECTIONS
     } > RAM
     __heap_end = .;
 
+    /* Log buffer at fixed address for host access */
+    .log_buffer (NOLOAD): {
+        __log_buffer_start = .;
+        *(.log_buffer)
+        . = ALIGN(4);
+        __log_buffer_end = .;
+    } > LOG_BUFFER
+    __log_buffer_size = __log_buffer_end - __log_buffer_start;
+
     /* .stack_dummy section doesn't contains any symbols. It is only
      * used for linker to calculate size of stack sections, and assign
      * values to stack symbols later */
